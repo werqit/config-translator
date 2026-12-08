@@ -1,0 +1,24 @@
+// Грамматика учебного конфигурационного языка (вариант 25).
+// Разбор выполняется LALR(1)-анализатором библиотеки Lark.
+
+start: value
+
+?value: number
+      | dictionary
+
+number: NUMBER
+
+// Словарь: [ ИМЯ => значение, ИМЯ => значение, ... ]
+// Запятая после последнего элемента допускается.
+dictionary: "[" (pair ("," pair)* ","?)? "]"
+pair: NAME "=>" value
+
+NUMBER: /\d*\.\d+/
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+
+// Многострочный комментарий: (comment ... )
+COMMENT: /\(comment\b[^)]*\)/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
