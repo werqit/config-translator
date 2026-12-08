@@ -15,11 +15,14 @@ from lark.exceptions import (
 )
 
 from errors import TranslationError
+from operations import apply_operation
 
 GRAMMAR_PATH = Path(__file__).with_name("grammar.lark")
 READABLE_TERMINALS = {
     "NUMBER": "число",
     "NAME": "имя",
+    "BINARY": "операция ('+', '-', '*', '/', 'pow')",
+    "UNARY": "функция 'abs'",
     "$END": "конец текста",
 }
 
@@ -65,6 +68,20 @@ class ConfigTransformer(Transformer):
     def reference(self, children):
         """Подставить значение константы: ``{ИМЯ}``."""
         return self.lookup(children[0])
+
+    def constant(self, children):
+        """Подставить значение константы внутри выражения: ``{+ ИМЯ 1.0}``."""
+        return self.lookup(children[0])
+
+    def operation(self, children):
+        """Вычислить операцию или функцию над уже вычисленными операндами."""
+        operator, *arguments = children
+        try:
+            return apply_operation(str(operator), arguments)
+        except ValueError as error:
+            raise TranslationError(
+                str(error), operator.line, operator.column
+            ) from None
 
     def lookup(self, name):
         """Вернуть значение константы по токену имени."""

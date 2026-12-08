@@ -13,7 +13,22 @@ declaration: NAME "=" value
 
 // Подстановка значения константы: {ИМЯ}
 ?expression: reference
+           | operation
 reference: "{" NAME "}"
+
+// Константное выражение в префиксной форме: {+ ИМЯ 1.0}
+// Операции + - * / и функция pow принимают два аргумента,
+// функция abs — один. Выражения можно вкладывать друг в друга.
+operation: "{" BINARY operand operand "}"
+         | "{" UNARY operand "}"
+
+?operand: number
+        | constant
+        | expression
+constant: NAME
+
+BINARY: "+" | "-" | "*" | "/" | "pow"
+UNARY: "abs"
 
 number: NUMBER
 
