@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+  <dict>
+    <item name="ENVIRONMENT">
+      <dict>
+        <item name="GRAVITY">
+          <number>9.81</number>
+        </item>
+        <item name="AIR_DENSITY">
+          <number>1.225</number>
+        </item>
+        <item name="WIND">
+          <dict>
+            <item name="SPEED">
+              <number>3.5</number>
+            </item>
+            <item name="HEADWIND">
+              <number>-3.5</number>
+            </item>
+            <item name="HEADWIND_ABS">
+              <number>3.5</number>
+            </item>
+          </dict>
+        </item>
+      </dict>
+    </item>
+    <item name="PROJECTILE">
+      <dict>
+        <item name="MASS">
+          <number>2.5</number>
+        </item>
+        <item name="START_SPEED">
+          <number>20.0</number>
+        </item>
+        <item name="KINETIC_ENERGY">
+          <number>500.0</number>
+        </item>
+        <item name="RISE_TIME">
+          <number>2.038735983690112</number>
+        </item>
+        <item name="MAX_HEIGHT">
+          <number>20.38735983690112</number>
+        </item>
+      </dict>
+    </item>
+    <item name="SOLVER">
+      <dict>
+        <item name="TIME_STEP">
+          <number>0.01</number>
+        </item>
+        <item name="STEPS">
+          <number>400.0</number>
+        </item>
+        <item name="TOLERANCE">
+          <number>1e-06</number>
+        </item>
+      </dict>
+    </item>
+  </dict>
+</config>

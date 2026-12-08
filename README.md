@@ -98,6 +98,7 @@
     │   ├── xml_output.py    формирование XML
     │   └── errors.py        исключение TranslationError
     ├── tests/               тесты pytest
+    ├── examples/            примеры конфигураций и ожидаемый XML
     ├── requirements.txt     зависимости
     ├── run.sh               запуск на Linux / macOS
     └── run.bat              запуск на Windows
@@ -154,12 +155,71 @@
 
     python3 -m pytest
 
+Тесты покрывают каждую конструкцию языка и их вложенность
+(`tests/test_values.py`, `test_constants.py`, `test_expressions.py`),
+операции (`test_operations.py`), сообщения об ошибках
+(`test_syntax_errors.py`, `test_errors.py`), формат XML
+(`test_xml_output.py`), запуск программы (`test_main.py`) и примеры
+из `examples/` — их вывод сравнивается с файлами `*.expected.xml`
+(`test_examples.py`).
+
 Запуск транслятора:
 
     ./run.sh < файл.conf          # Linux / macOS
     run.bat < файл.conf           # Windows
 
 ## Примеры использования
+
+### Примеры из разных предметных областей
+
+В каталоге `examples/` два примера, в каждом используются все
+конструкции языка: комментарии, константы (числа и словари), вложенные
+словари и выражения со всеми операциями.
+
+| Файл | Предметная область | Ожидаемый результат |
+|---|---|---|
+| `web_server.conf` | настройки веб-сервера: порты, лимиты, базы данных | `web_server.expected.xml` |
+| `physics_simulation.conf` | симуляция полёта снаряда: среда, снаряд, решатель | `physics_simulation.expected.xml` |
+
+Запуск:
+
+    ./run.sh < examples/web_server.conf
+    run.bat < examples\web_server.conf
+
+Фрагмент `examples/physics_simulation.conf`:
+
+    G = 9.81
+    MASS = 2.5
+    V0 = 20.0
+    ENERGY = {/ {* MASS {pow V0 2.0}} 2.0}
+
+    [
+        PROJECTILE => [
+            KINETIC_ENERGY => {ENERGY},
+            RISE_TIME => {/ V0 G},
+            MAX_HEIGHT => {/ {pow V0 2.0} {* 2.0 G}},
+        ],
+        ...
+    ]
+
+Соответствующий фрагмент результата:
+
+    <item name="PROJECTILE">
+      <dict>
+        ...
+        <item name="KINETIC_ENERGY">
+          <number>500.0</number>
+        </item>
+        <item name="RISE_TIME">
+          <number>2.038735983690112</number>
+        </item>
+        <item name="MAX_HEIGHT">
+          <number>20.38735983690112</number>
+        </item>
+      </dict>
+    </item>
+
+### Короткие примеры
 
     $ echo "[ PORT => 8080.0, LIMITS => [ CPU => .5 ] ]" | ./run.sh
     <?xml version="1.0" encoding="UTF-8"?>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+  <dict>
+    <item name="HTTP">
+      <dict>
+        <item name="PORT">
+          <number>8080.0</number>
+        </item>
+        <item name="WORKERS">
+          <number>4.0</number>
+        </item>
+        <item name="TIMEOUT">
+          <number>30.0</number>
+        </item>
+        <item name="KEEP_ALIVE">
+          <number>10.0</number>
+        </item>
+      </dict>
+    </item>
+    <item name="HTTPS">
+      <dict>
+        <item name="PORT">
+          <number>8443.0</number>
+        </item>
+        <item name="TIMEOUT">
+          <number>45.0</number>
+        </item>
+      </dict>
+    </item>
+    <item name="LIMITS">
+      <dict>
+        <item name="TOTAL_MEMORY">
+          <number>2048.0</number>
+        </item>
+        <item name="MAX_CONNECTIONS">
+          <number>1024.0</number>
+        </item>
+        <item name="RESERVE">
+          <number>952.0</number>
+        </item>
+      </dict>
+    </item>
+    <item name="DATABASE">
+      <dict>
+        <item name="MAIN">
+          <dict>
+            <item name="POOL_SIZE">
+              <number>8.0</number>
+            </item>
+            <item name="RETRY_DELAY">
+              <number>0.5</number>
+            </item>
+          </dict>
+        </item>
+        <item name="REPLICA">
+          <dict>
+            <item name="POOL_SIZE">
+              <number>8.0</number>
+            </item>
+            <item name="RETRY_DELAY">
+              <number>0.5</number>
+            </item>
+          </dict>
+        </item>
+      </dict>
+    </item>
+  </dict>
+</config>
