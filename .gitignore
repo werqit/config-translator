@@ -1,0 +1,27 @@
+# Служебные файлы Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Артефакты сборки
+build/
+dist/
+*.egg-info/
+
+# Настройки редакторов и ОС
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Результаты запуска
+*.xml
+!examples/*.expected.xml
