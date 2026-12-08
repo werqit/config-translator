@@ -1,10 +1,19 @@
 // Грамматика учебного конфигурационного языка (вариант 25).
 // Разбор выполняется LALR(1)-анализатором библиотеки Lark.
 
-start: value
+// Программа: объявления констант, затем одно итоговое значение.
+start: declaration* value
+
+// Объявление константы на этапе трансляции: ИМЯ = значение
+declaration: NAME "=" value
 
 ?value: number
       | dictionary
+      | expression
+
+// Подстановка значения константы: {ИМЯ}
+?expression: reference
+reference: "{" NAME "}"
 
 number: NUMBER
 

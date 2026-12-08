@@ -34,11 +34,47 @@ PARSER = create_parser()
 
 
 class ConfigTransformer(Transformer):
-    """Превращает дерево разбора в значения Python."""
+    """Превращает дерево разбора в значения Python.
+
+    Дерево обходится слева направо, поэтому объявления констант
+    обрабатываются в порядке их записи: константу можно использовать
+    только после её объявления.
+    """
+
+    def __init__(self):
+        """Создать пустую таблицу констант."""
+        super().__init__()
+        self.constants = {}
 
     def start(self, children):
         """Вернуть значение конфигурации (последний элемент программы)."""
         return children[-1]
+
+    def declaration(self, children):
+        """Запомнить константу; повторное объявление — ошибка."""
+        name, value = children
+        if str(name) in self.constants:
+            raise TranslationError(
+                f"константа {name} уже объявлена",
+                name.line,
+                name.column,
+            )
+        self.constants[str(name)] = value
+        return name
+
+    def reference(self, children):
+        """Подставить значение константы: ``{ИМЯ}``."""
+        return self.lookup(children[0])
+
+    def lookup(self, name):
+        """Вернуть значение константы по токену имени."""
+        if str(name) not in self.constants:
+            raise TranslationError(
+                f"неизвестная константа {name}",
+                name.line,
+                name.column,
+            )
+        return self.constants[str(name)]
 
     def number(self, children):
         """Преобразовать токен числа в ``float``."""
